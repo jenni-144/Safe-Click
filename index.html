@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SafeClick helps you understand common warning signs in suspicious URLs.">
+  <title>SafeClick | Link Safety Checker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-icon">✓</span> SafeClick</a>
+    <nav><a href="#checker">URL checker</a><a href="#learn">Learn the signs</a><a href="#tips">Safety tips</a></nav>
+    <a class="nav-link" href="#checker">Check a link <span>↗</span></a>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> PAUSE. CHECK. CLICK WITH CARE.</div>
+        <h1>One link can<br>change <em>everything.</em></h1>
+        <p>Before you tap, take a second look. SafeClick checks a URL for common phishing warning signs and explains what deserves your attention.</p>
+        <div class="hero-actions"><a class="button primary" href="#checker">Check a URL <span>→</span></a><a class="plain-link" href="#learn">Understand the risks ↓</a></div>
+        <div class="trust-note"><span class="shield-mini">⌑</span><span>Privacy-minded demo · URLs are checked in your browser</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-glow"></div>
+        <div class="floating-tag tag-one">LINK CHECK <b>✓</b></div>
+        <div class="browser-card">
+          <div class="browser-top"><span></span><span></span><span></span><small>safecheck://preview</small></div>
+          <div class="browser-content"><div class="shield-large">✓</div><div class="scan-line"></div><b>Think before you click.</b><p>Spot the signs. Stay in control.</p><div class="browser-pills"><i>URL structure</i><i>Domain clues</i></div></div>
+        </div>
+        <div class="floating-tag tag-two"><span>✳</span> STAY ALERT</div>
+        <div class="decor decor-a">✳</div><div class="decor decor-b">· · ·</div>
+      </div>
+    </section>
+
+    <section class="mini-strip"><div><b>01</b><span>Paste a URL</span></div><div><b>02</b><span>Review warning signs</span></div><div><b>03</b><span>Make an informed choice</span></div></section>
+
+    <section class="section checker-section" id="checker">
+      <div class="section-heading"><div class="eyebrow">YOUR FIRST LINE OF DEFENCE</div><h2>Is this link <em>trustworthy?</em></h2><p>Paste the full web address below. We'll look for common URL-based warning signs and show you why they matter.</p></div>
+      <div class="checker-card">
+        <label for="urlInput">WEBSITE URL</label>
+        <div class="url-entry"><span class="url-symbol">↗</span><input id="urlInput" type="text" inputmode="url" autocomplete="off" placeholder="https://example.com"><button id="checkButton" class="button primary">Analyse URL <span>→</span></button></div>
+        <div class="examples"><span>TRY AN EXAMPLE:</span><button data-url="https://www.wikipedia.org">Normal-looking URL</button><button data-url="http://secure-account-verify.example-login.com">Suspicious-looking URL</button><button data-url="http://192.168.1.20/login">IP address URL</button></div>
+        <div id="errorBox" class="error-box" role="alert" hidden></div>
+      </div>
+
+      <div id="analysisResult" class="analysis-result" aria-live="polite" hidden>
+        <div class="result-head"><div><div class="eyebrow">URL ANALYSIS REPORT</div><h3 id="resultTitle">Review this link</h3><p id="normalisedUrl" class="result-url"></p></div><div id="riskBadge" class="risk-badge">REVIEW</div></div>
+        <div class="score-layout">
+          <div class="score-box"><div class="score-ring" id="scoreRing"><div><strong id="riskScore">0</strong><small>/ 100</small></div></div><b>Risk indicator</b><span>Higher score = more warning signs</span></div>
+          <div class="findings"><div class="findings-title"><b>What we noticed</b><span id="findingCount">0 signals</span></div><div id="findingList"></div></div>
+        </div>
+        <div class="recommendation" id="recommendation"><span class="rec-icon">!</span><div><b>What should you do?</b><p id="recommendationText"></p></div></div>
+        <p class="result-disclaimer">This is a basic educational heuristic, not a live reputation check. A low score does not prove a website is safe, and a high score does not prove it is malicious.</p>
+      </div>
+    </section>
+
+    <section class="section signs-section" id="learn">
+      <div class="section-heading"><div class="eyebrow">LEARN TO SPOT THE CLUES</div><h2>Red flags worth <em>noticing.</em></h2><p>Scam websites often use small tricks to make a link look familiar or urgent.</p></div>
+      <div class="sign-grid">
+        <article class="sign-card"><span class="sign-icon">＠</span><span class="sign-no">01 / DOMAIN</span><h3>Look-alike domains</h3><p>Extra words, misspellings or brand-like names can imitate a trusted website.</p><div class="example-line">Example: <code>paypaI.example.com</code></div></article>
+        <article class="sign-card"><span class="sign-icon">!</span><span class="sign-no">02 / URGENCY</span><h3>Pressure tactics</h3><p>Messages that demand immediate action may try to stop you from thinking carefully.</p><div class="example-line">“Verify now or lose access”</div></article>
+        <article class="sign-card"><span class="sign-icon">#</span><span class="sign-no">03 / STRUCTURE</span><h3>Unusual URL patterns</h3><p>Very long addresses, confusing subdomains or unexpected symbols deserve a closer look.</p><div class="example-line"><code>account.verify.example.net</code></div></article>
+        <article class="sign-card"><span class="sign-icon">⌑</span><span class="sign-no">04 / CONNECTION</span><h3>Insecure connection</h3><p>HTTP does not encrypt the connection. HTTPS helps protect data in transit, but does not guarantee legitimacy.</p><div class="example-line"><code>http://</code> vs <code>https://</code></div></article>
+      </div>
+    </section>
+
+    <section class="tips-section" id="tips">
+      <div class="tips-intro"><div class="eyebrow">A SAFER CLICK STARTS HERE</div><h2>Five habits to<br>keep you <em>safer.</em></h2><p>When something feels unusual, slow down. You don't have to respond immediately.</p></div>
+      <div class="tips-list">
+        <div><b>01</b><p><strong>Check the exact domain.</strong><br>Read it from right to left before the first single slash after the domain.</p></div>
+        <div><b>02</b><p><strong>Don't trust the display name.</strong><br>Verify the sender and destination independently.</p></div>
+        <div><b>03</b><p><strong>Never share OTPs or passwords.</strong><br>Legitimate support teams should not ask you to reveal them.</p></div>
+        <div><b>04</b><p><strong>Use official apps or bookmarks.</strong><br>Open your bank or service directly instead of following unexpected links.</p></div>
+        <div><b>05</b><p><strong>Pause when a message creates panic.</strong><br>Confirm urgent requests using a known, trusted contact method.</p></div>
+      </div>
+    </section>
+
+    <section class="bottom-cta"><div class="cta-mark">✓</div><div><div class="eyebrow">THINK BEFORE YOU TAP</div><h2>Curiosity is good. <em>Caution is smarter.</em></h2></div><a class="button primary" href="#checker">Check a link ↗</a></section>
+  </main>
+  <footer><a class="brand" href="#home"><span class="brand-icon">✓</span> SafeClick</a><span>Digital awareness starts with you.</span><span>Student project · HTML, CSS & JavaScript</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
